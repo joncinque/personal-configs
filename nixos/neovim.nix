@@ -294,7 +294,6 @@ noremap <leader>m mmHmt:%s/<C-V><cr>//ge<cr>'tzt'm
       packages.myVimPackage = with pkgs.vimPlugins; {
         # loaded on launch
         start = [
-          matchit-zip
           ctrlp-vim
           nerdcommenter
           vim-airline
