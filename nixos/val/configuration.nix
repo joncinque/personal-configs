@@ -20,6 +20,10 @@
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
   };
+  boot.swraid = {
+    enable = true;
+    mdadmConf = "MAILADDR root";
+  };
   boot.kernelParams = [
     # Check this actually works
     "hugepagesz=1G"
@@ -100,7 +104,7 @@
       isNormalUser = true;
       createHome = true;
       group = "users";
-      extraGroups = [ "wheel" "val" ];
+      extraGroups = [ "wheel" ];
       shell = "/run/current-system/sw/bin/fish";
       initialHashedPassword = "$6$bduI6eg7lcAi7lzN$kSc2GbzsXbfN7JCSfNteGddhX/ZE1J.CXQZdEkQ5uO8BoCyDOrCGfAidByQlc2cFgJ2o4yKjPnBxXKMNtqN/F1";
       openssh.authorizedKeys.keys = [
@@ -113,6 +117,7 @@
       group = "users";
       shell = "/run/current-system/sw/bin/fish";
     };
+    groups.val.members = [ "jon" "val" ];
   };
 
   networking = {

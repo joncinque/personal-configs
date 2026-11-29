@@ -10,13 +10,11 @@
           partitions = {
             ESP = {
               type = "EF00";
-              size = "500M";
+              size = "512M";
               priority = 1;
               content = {
                 type = "filesystem";
                 format = "vfat";
-                mountpoint = "/boot";
-                mountOptions = [ "umask=0077" ];
               };
             };
             root = {
@@ -39,11 +37,12 @@
           partitions = {
             ESP = {
               type = "EF00";
-              size = "500M";
+              size = "512M";
               priority = 1;
               content = {
                 type = "filesystem";
                 format = "vfat";
+                mountpoint = "/boot";
               };
             };
             root = {
@@ -121,15 +120,9 @@
         type = "mdadm";
         level = 1;
         content = {
-          type = "gpt";
-          partitions.primary = {
-            size = "100%";
-            content = {
-              type = "filesystem";
-              format = "xfs";
-              mountpoint = "/";
-            };
-          };
+          type = "filesystem";
+          format = "xfs";
+          mountpoint = "/";
         };
       };
     };
