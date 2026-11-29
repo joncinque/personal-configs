@@ -3,7 +3,7 @@
   lib,
   pkgs,
   ...
-} @ args:
+}:
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -16,11 +16,9 @@
     ../rust.nix
     #../alloy.nix
   ];
-  boot.loader.grub = {
-    # no need to set devices, disko will add all devices that have a EF02 partition to the list already
-    # devices = [ ];
-    efiSupport = true;
-    efiInstallAsRemovable = true;
+  boot.loader = {
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
   };
   boot.kernelParams = [
     # Check this actually works

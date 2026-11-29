@@ -12,10 +12,26 @@
       ...
     }:
     {
+      # Use for testing a vm
+      # nixos-anywhere --flake .#test --vm-test
+      nixosConfigurations.test = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {
+          extraDisks = false;
+        };
+        modules = [
+          disko.nixosModules.disko
+          ./configuration.nix
+        ];
+      };
+
       # Use this for all other targets
-      # nixos-anywhere --flake .#generic --generate-hardware-config nixos-generate-config ./val-hardware-configuration.nix <hostname>
+      # nixos-anywhere --flake .#generic --generate-hardware-config nixos-generate-config ./hardware-configuration.nix <hostname>
       nixosConfigurations.generic = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = {
+          extraDisks = true;
+        };
         modules = [
           disko.nixosModules.disko
           ./configuration.nix
