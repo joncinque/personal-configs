@@ -4,6 +4,14 @@
   pkgs,
   ...
 }:
+let
+  configs = pkgs.fetchFromGitHub {
+    owner = "joncinque";
+    repo = "personal-configs";
+    rev = "ede699a6e1857b99b18e927fdfcda6e67bddee43";
+    hash = "sha256-xj/k1tx0cLIdQUQEUp3kqMKl7E+Ht7551EdfDqwKpbE=";
+  };
+in
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -20,14 +28,15 @@
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
   };
-  boot.swraid = {
-    enable = true;
-    mdadmConf = "MAILADDR root";
-  };
+  # Raid was causing issues
+  #boot.swraid = {
+    #enable = true;
+    #mdadmConf = "MAILADDR root";
+  #};
   boot.kernelParams = [
     # Check this actually works
     "hugepagesz=1G"
-    "hugepages=4"
+    "hugepages=1024"
     "default_hugepagesz=2M"
     "transparent_hugepage=always" # or madvise / never
   ];
@@ -40,6 +49,7 @@
     "vm.hugetlb_shm_group" = 1001; # gid of the group
     # Increase memory mapped files limit
     "vm.max_map_count" = 2000000;
+    "vm.nr_hugepages" = 1024;
 
     # Maximum buffer an application can request via SO_RCVBUF / SO_SNDBUF
     "net.core.rmem_max" = 134217728;
@@ -104,7 +114,7 @@
       isNormalUser = true;
       createHome = true;
       group = "users";
-      extraGroups = [ "wheel" ];
+      extraGroups = [ "wheel" "shared" ];
       shell = "/run/current-system/sw/bin/fish";
       initialHashedPassword = "$6$bduI6eg7lcAi7lzN$kSc2GbzsXbfN7JCSfNteGddhX/ZE1J.CXQZdEkQ5uO8BoCyDOrCGfAidByQlc2cFgJ2o4yKjPnBxXKMNtqN/F1";
       openssh.authorizedKeys.keys = [
@@ -114,11 +124,17 @@
     users.val = {
       isNormalUser = true;
       createHome = true;
-      group = "users";
+      group = "shared";
       shell = "/run/current-system/sw/bin/fish";
+      homeMode = "2770"; # writable by shared members
     };
-    groups.val.members = [ "jon" "val" ];
+    groups.shared.gid = 1001;
   };
+
+  # Copy files to users
+  systemd.tmpfiles.rules = [
+    "C /home/val/scripts 0755 val shared - ${configs}/val"
+  ];
 
   networking = {
     hostName = "iggy-testnet";
