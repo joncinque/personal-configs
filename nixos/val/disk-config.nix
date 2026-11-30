@@ -8,21 +8,29 @@
         content = {
           type = "gpt";
           partitions = {
-            ESP = {
-              type = "EF00";
-              size = "512M";
-              priority = 1;
-              content = {
-                type = "filesystem";
-                format = "vfat";
-              };
-            };
+            # Raid setup, never got this to work
+            #ESP = {
+              #type = "EF00";
+              #size = "512M";
+              #priority = 1;
+              #content = {
+                #type = "filesystem";
+                #format = "vfat";
+              #};
+            #};
             root = {
               size = "100%";
-              priority = 2;
+              priority = 1;
+              # Raid setup, never got this to work
+              #priority = 2;
+              #content = {
+                #type = "mdraid";
+                #name = "root";
+              #};
               content = {
-                type = "mdraid";
-                name = "root";
+                type = "filesystem";
+                format = "xfs";
+                mountpoint = "/";
               };
             };
           };
@@ -45,14 +53,15 @@
                 mountpoint = "/boot";
               };
             };
-            root = {
-              size = "100%";
-              priority = 2;
-              content = {
-                type = "mdraid";
-                name = "root";
-              };
-            };
+            # Raid setup, never got this to work
+            #root = {
+              #size = "100%";
+              #priority = 2;
+              #content = {
+                #type = "mdraid";
+                #name = "root";
+              #};
+            #};
           };
         };
       };
@@ -115,16 +124,17 @@
       };
     };
 
-    mdadm = {
-      root = {
-        type = "mdadm";
-        level = 1;
-        content = {
-          type = "filesystem";
-          format = "xfs";
-          mountpoint = "/";
-        };
-      };
-    };
+    # Raid setup, never got this to work
+    #mdadm = {
+      #root = {
+        #type = "mdadm";
+        #level = 1;
+        #content = {
+          #type = "filesystem";
+          #format = "xfs";
+          #mountpoint = "/";
+        #};
+      #};
+    #};
   };
 }
