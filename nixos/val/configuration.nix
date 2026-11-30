@@ -17,12 +17,12 @@ in
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disk-config.nix
+    ./alloy.nix
     ../git.nix
     ../fish.nix
     ../neovim.nix
     ../python.nix
     ../rust.nix
-    #../alloy.nix
   ];
   boot.loader = {
     systemd-boot.enable = true;
@@ -158,7 +158,15 @@ in
     pkgs.grafana-alloy
   ];
 
-  services.openssh.enable = true;
+  services.openssh {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowUsers = [ "jon" ];
+    };
+  };
 
   system.stateVersion = "26.05";
 }
