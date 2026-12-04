@@ -8,7 +8,7 @@ ServerAliveCountMax 3
 Host github.com
     Hostname github.com
     User git
-    IdentityFile ~/.ssh/github_id_ed25519_sk
+    IdentityFile ~/.ssh/github_primary_sk
     '';
   };
   # Put the key file into ~/.ssh

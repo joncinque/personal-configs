@@ -2,7 +2,7 @@
 
 {
   imports = [
-    <nixos-hardware/raspberry-pi/4>
+    #<nixos-hardware/raspberry-pi/4>
     ./git.nix
     ./fish.nix
     ./immich.nix
@@ -12,7 +12,7 @@
     ./postfix.nix
     ./python.nix
     ./rust.nix
-    ./spi.nix
+    #./spi.nix
     ./ssh.nix
     ./sys.nix
     ./tmux.nix
@@ -24,16 +24,17 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   boot = {
-    kernelPackages = pkgs.linuxKernel.packages.linux_rpi4;
-    kernelParams = [
-      "iomem=relaxed"
-      "strict-devmem=0"
-    ];
-    initrd.availableKernelModules = [ "xhci_pci" "usbhid" "usb_storage" ];
+    # Use the mainline kernel for now
+    #kernelPackages = pkgs.linuxPackages_rpi4;
+    #kernelParams = [
+      #"iomem=relaxed"
+      #"strict-devmem=0"
+    #];
+    #initrd.availableKernelModules = [ "xhci_pci" "usbhid" "usb_storage" ];
     loader = {
       grub.enable = false;
-      generic-extlinux-compatible.enable = true;
     };
+    supportedFilesystems.zfs = lib.mkForce false;
   };
 
   fileSystems = {
