@@ -50,7 +50,7 @@
   }];
 
   networking = {
-    hostName = "pi-fun";
+    hostName = "creem-pi";
     firewall = {
       enable = true;
       allowedTCPPorts = [
