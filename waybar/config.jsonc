@@ -31,12 +31,13 @@
     ],
     // Modules configuration
     "hyprland/workspaces": {
+        "tooltip": false,
         "disable-scroll": true,
         "all-outputs": true,
         "warp-on-scroll": false,
         "format": "{name}: {icon}",
-        "on-scroll-up": "hyprctl dispatch workspace e-1",
-        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        //"on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})' ",
+        //"on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e+1\"})' ",
         "format-icons": {
             "urgent": "",
             "active": "",
@@ -61,12 +62,7 @@
         }
     },
     "tray": {
-        // "icon-size": 21,
         "spacing": 10,
-        // "icons": {
-        //   "blueman": "bluetooth",
-        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
     },
     "clock": {
         // "timezone": "America/New_York",
@@ -103,11 +99,13 @@
         "format-icons": ["", "", ""]
     },
     "backlight": {
+        "tooltip": false,
         // "device": "acpi_video1",
         "format": "{percent}% {icon}",
         "format-icons": ["☀", "🔆"]
     },
     "battery": {
+        "tooltip": false,
         "states": {
             // "good": 95,
             "warning": 30,
@@ -124,8 +122,8 @@
     },
     "power-profiles-daemon": {
       "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-      "tooltip": true,
+      // "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      // "tooltip": true,
       "format-icons": {
         "default": "",
         "performance": "",
@@ -134,6 +132,7 @@
       }
     },
     "network": {
+        "tooltip": false,
         // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{essid} ({signalStrength}%) ",
         "format-ethernet": "{ipaddr}/{cidr} ",
@@ -143,6 +142,7 @@
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
+        "tooltip": false,
         // "scroll-step": 1, // %, can be a float
         "format": "{volume}% {icon}  {format_source}",
         "format-bluetooth": "{volume}% {icon}  {format_source}",
@@ -172,8 +172,8 @@
         "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
     },
     "custom/power": {
-        "format" : "⏻ ",
         "tooltip": false,
+        "format" : "⏻ ",
         "menu": "on-click",
         "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
         "menu-actions": {
@@ -183,8 +183,8 @@
         }
     },
     "custom/run": {
+        "tooltip": false,
         "format": "®",
-        "tooltip-format": "Run",
         "on-click": "wofi --show drun",
     },
     "custom/kill": {

@@ -106,7 +106,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
   # TODO: key files for ssh: IdentityFile ~/.ssh/github_id_rsa
   # TODO: hyprland config
   # TODO: alacritty config
