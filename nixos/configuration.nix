@@ -39,13 +39,12 @@
   # Select internationalisation properties.
   console.font = "Lat2-Terminus16";
   console.keyMap = "us";
-  #i18n = {
-    #defaultLocale = "en_US.UTF-8";
-    #inputMethod = {
-      #type = "uim";
-      #enable = true;
-    #};
-  #};
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.waylandFrontend = true;
+    # fcitx5.addons = [ pkgs.fcitx5-mozc ]; # whatever you need
+  };
   time.timeZone = "Europe/Paris";
 
   fonts = {
@@ -70,7 +69,7 @@
   services.openssh.enable = true;
   services.openvpn.servers = {
     guccio = {
-      config = '' config /home/jon/client-jon1-tcp.ovpn '';
+      config = '' config /home/jon/new.ovpn '';
       updateResolvConf = true;
       autoStart = false;
     };
@@ -108,10 +107,9 @@
   nixpkgs.config.allowUnfree = true;
 
   system.stateVersion = "26.05";
-  # TODO: extra key file for ssh: IdentityFile ~/.ssh/github_id_rsa
+  # TODO: key files for ssh: IdentityFile ~/.ssh/github_id_rsa
   # TODO: hyprland config
   # TODO: alacritty config
-  # TODO: probably a bunch of missing utilities
 
   # Get the current configuration at /run/current-system/configuration.nix
   system.copySystemConfiguration = true;
