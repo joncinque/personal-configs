@@ -3,7 +3,7 @@
 { config, pkgs, ... }:
 
 let
-  domainName = "jonc.fun";
+  domainName = "creem-pi";
 in {
   services.nginx = {
     enable = true;
