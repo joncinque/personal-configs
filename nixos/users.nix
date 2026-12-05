@@ -30,7 +30,7 @@
       domain = "jon";
       type = "-";
       item = "nofile";
-      value = "1000000";
+      value = "2000000";
     }
     {
       domain = "jon";

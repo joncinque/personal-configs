@@ -7,9 +7,7 @@
     /etc/nixos/hardware-configuration.nix # Auto-generated for full nixos machines
     ./alacritty.nix
     ./browser.nix
-    ./communication.nix
     ./docker.nix
-    ./gaming.nix
     ./git.nix
     ./fish.nix
     ./hyprland.nix
@@ -30,8 +28,23 @@
   boot.loader.limine.secureBoot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Enable ip forwarding
-  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+  boot.kernel.sysctl = {
+    # Increase number of allowed open file descriptors
+    "fs.nr_open" = 2000000;
+
+    # Allow a group to use SysV shared-memory huge pages
+    "vm.hugetlb_shm_group" = 1001; # gid of the group
+    # Increase memory mapped files limit
+    "vm.max_map_count" = 2000000;
+    "vm.nr_hugepages" = 1024;
+
+    # Maximum buffer an application can request via SO_RCVBUF / SO_SNDBUF
+    "net.core.rmem_max" = 134217728;
+    "net.core.wmem_max" = 134217728;
+
+    # Enable ip forwarding
+    "net.ipv4.ip_forward" = 1;
+  };
 
   networking.hostName = "lisan-al-coding";
   networking.networkmanager.enable = true;
