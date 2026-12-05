@@ -33,7 +33,7 @@
   # Enable ip forwarding
   boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
 
-  networking.hostName = "is-that-rye";
+  networking.hostName = "lisan-al-coding";
   networking.networkmanager.enable = true;
 
   # Select internationalisation properties.
@@ -60,6 +60,7 @@
     bluetui
     bluetuith
     jq
+    sbctl
   ];
 
   #networking.firewall = {
@@ -109,6 +110,7 @@
   system.stateVersion = "26.11";
   # TODO: key files for ssh: IdentityFile ~/.ssh/github_id_rsa
   # TODO: hyprland config
+  # TODO: waybar config
   # TODO: alacritty config
 
   # Get the current configuration at /run/current-system/configuration.nix
