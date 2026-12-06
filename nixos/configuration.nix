@@ -7,6 +7,7 @@
     /etc/nixos/hardware-configuration.nix # Auto-generated for full nixos machines
     ./alacritty.nix
     ./browser.nix
+    ./coop.nix
     ./docker.nix
     ./git.nix
     ./fish.nix
@@ -56,7 +57,6 @@
     enable = true;
     type = "fcitx5";
     fcitx5.waylandFrontend = true;
-    # fcitx5.addons = [ pkgs.fcitx5-mozc ]; # whatever you need
   };
   time.timeZone = "Europe/Paris";
 
@@ -76,10 +76,6 @@
     sbctl
   ];
 
-  #networking.firewall = {
-  #  enable = true;
-  #  allowPing = true;
-  #};
   services.openssh.enable = true;
   services.openvpn.servers = {
     guccio = {
@@ -96,6 +92,7 @@
       variant = "altgr-intl";
     };
   };
+
   # GNOME desktop
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
@@ -115,10 +112,10 @@
 
   # basic laptop config, power management, etc
   services.power-profiles-daemon.enable = true;
-  #services.tlp.enable = true;
   services.fwupd.enable = true;
 
-  nixpkgs.config.allowUnfree = true;
+  # All software is free on this setup!
+  #nixpkgs.config.allowUnfree = true;
 
   system.stateVersion = "26.11";
   # TODO: key files for ssh: IdentityFile ~/.ssh/github_id_rsa
