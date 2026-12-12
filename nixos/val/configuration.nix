@@ -2,6 +2,7 @@
   modulesPath,
   lib,
   pkgs,
+  extraDisks ? false,
   ...
 }:
 let
@@ -24,10 +25,17 @@ in
     ../python.nix
     ../rust.nix
   ];
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    efiInstallAsRemovable = true;
+    devices = lib.mkForce [ ]; # needed for --vm-test
+    mirroredBoots = [
+      { path = "/boot";  devices = [ "nodev" ]; }
+    ] ++ lib.optional extraDisks { path = "/boot2"; devices = [ "nodev" ]; };
   };
+  boot.loader.efi.canTouchEfiVariables = true;
   # Raid was causing issues
   #boot.swraid = {
     #enable = true;
@@ -72,7 +80,7 @@ in
       delaycompress = true; # leave the newest rotated log uncompressed
       missingok = true;
       notifempty = true;
-      su = "val val"; # user and group (needed if the dir isn't root-owned)
+      su = "val shared"; # user and group (needed if the dir isn't root-owned)
     };
   };
 
@@ -89,7 +97,7 @@ in
     serviceConfig = {
         Type = "simple";
         User = "val";
-        Group = "val";
+        Group = "shared";
         Restart = "no";
         LimitNOFILE = 2000000;
         LimitNPROC = 2000000;
@@ -104,7 +112,6 @@ in
 
   users.users.root.openssh.authorizedKeys.keys =
   [
-    # change this to your ssh key
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMJDIKoCiMidRu/EBXGxvZPE3VLDxHMuaAbiwp8AQyQk jon@is-that-rye"
   ];
 
@@ -161,7 +168,7 @@ in
   # Enable flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  services.openssh {
+  services.openssh = {
     enable = true;
     settings = {
       PasswordAuthentication = false;
@@ -172,4 +179,8 @@ in
   };
 
   system.stateVersion = "26.11";
+# TODO AFTER
+# * Add GCLOUD_RW_API_KEY to /var/lib/secrets/alloy.env
+# * Build validator from nixpkgs, link to `/home/val/active-release`
+# * Copy and link keys
 }

@@ -1,9 +1,48 @@
 # alloy.nix: setup grafana reporting
 { ... }:
 {
-  services.alloy."iggyz" = {
+  services.alloy = {
     enable = true;
-    configFile = pkgs.writeText "config.alloy" ''
+  };
+  systemd.services.alloy = {
+    environment.GCLOUD_FM_COLLECTOR_ID = "iggy-testnet";
+    serviceConfig.EnvironmentFile = "/var/lib/secrets/alloy.env";
+  };
+  environment.etc."alloy/config.alloy".text = ''
+remotecfg {
+  url            = "https://fleet-management-prod-011.grafana.net"
+  id             = "iggy-testnet-mid"
+  poll_frequency = "60s"
+  attributes     = encoding.from_json(coalesce(`{}`, `{}`))
+
+  basic_auth {
+    username = "1541812"
+    password = sys.env("GCLOUD_RW_API_KEY")
+  }
+}
+
+prometheus.remote_write "metrics_service" {
+  endpoint {
+    url = "https://prometheus-prod-65-prod-eu-west-2.grafana.net/api/prom/push"
+
+    basic_auth {
+      username = "3007852"
+      password = sys.env("GCLOUD_RW_API_KEY")
+    }
+  }
+}
+
+loki.write "grafana_cloud_loki" {
+  endpoint {
+    url = "https://logs-prod-012.grafana.net/loki/api/v1/push"
+
+    basic_auth {
+      username = "1499601"
+      password = sys.env("GCLOUD_RW_API_KEY")
+    }
+  }
+}
+
 discovery.relabel "integrations_node_exporter" {
   targets = prometheus.exporter.unix.integrations_node_exporter.targets
 
@@ -152,6 +191,5 @@ declare "journal_module" {
       forward_to    = argument.forward_to.value
   }
 }
-    '';
-  };
+  '';
 }

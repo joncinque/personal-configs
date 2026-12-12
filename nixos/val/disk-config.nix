@@ -2,43 +2,8 @@
 {
   disko.devices = {
     disk = {
-      main = {
+      boot = {
         device = "/dev/sda";
-        type = "disk";
-        content = {
-          type = "gpt";
-          partitions = {
-            # Raid setup, never got this to work
-            #ESP = {
-              #type = "EF00";
-              #size = "512M";
-              #priority = 1;
-              #content = {
-                #type = "filesystem";
-                #format = "vfat";
-              #};
-            #};
-            root = {
-              size = "100%";
-              priority = 1;
-              # Raid setup, never got this to work
-              #priority = 2;
-              #content = {
-                #type = "mdraid";
-                #name = "root";
-              #};
-              content = {
-                type = "filesystem";
-                format = "xfs";
-                mountpoint = "/";
-              };
-            };
-          };
-        };
-      };
-
-      main2 = {
-        device = "/dev/sdb";
         type = "disk";
         content = {
           type = "gpt";
@@ -53,20 +18,49 @@
                 mountpoint = "/boot";
               };
             };
-            # Raid setup, never got this to work
-            #root = {
-              #size = "100%";
-              #priority = 2;
-              #content = {
-                #type = "mdraid";
-                #name = "root";
-              #};
-            #};
+            root = {
+              size = "100%";
+              priority = 2;
+              content = {
+                type = "filesystem";
+                format = "xfs";
+                mountpoint = "/";
+              };
+            };
           };
         };
       };
     }
     // lib.optionalAttrs extraDisks {
+      boot2 = {
+        device = "/dev/sdb";
+        type = "disk";
+        content = {
+          type = "gpt";
+          partitions = {
+            ESP = {
+              type = "EF00";
+              size = "512M";
+              priority = 1;
+              content = {
+                type = "filesystem";
+                format = "vfat";
+                mountpoint = "/boot2";
+              };
+            };
+            root2 = {
+              size = "100%";
+              priority = 2;
+              content = {
+                type = "filesystem";
+                format = "xfs";
+                mountpoint = "/root2";
+              };
+            };
+          };
+        };
+      };
+
       nvme0n1 = {
         device = "/dev/nvme0n1";
         type = "disk";
@@ -123,18 +117,5 @@
         };
       };
     };
-
-    # Raid setup, never got this to work
-    #mdadm = {
-      #root = {
-        #type = "mdadm";
-        #level = 1;
-        #content = {
-          #type = "filesystem";
-          #format = "xfs";
-          #mountpoint = "/";
-        #};
-      #};
-    #};
   };
 }
