@@ -9,8 +9,8 @@ let
   configs = pkgs.fetchFromGitHub {
     owner = "joncinque";
     repo = "personal-configs";
-    rev = "ede699a6e1857b99b18e927fdfcda6e67bddee43";
-    hash = "sha256-xj/k1tx0cLIdQUQEUp3kqMKl7E+Ht7551EdfDqwKpbE=";
+    rev = "0e2cbb676d09f7f088d88c6af47f3aafa762cddd";
+    hash = "sha256-XXVnSWjNDGZBJvOM3QyJl2OkApbXvj+M4I4LWNtQ2Ro=";
   };
 in
 {
@@ -146,7 +146,7 @@ in
   ];
 
   networking = {
-    hostName = "iggy-testnet";
+    hostName = "iggy-testnet-mid";
     firewall = {
       enable = true;
       allowedTCPPorts = [ 22 ];

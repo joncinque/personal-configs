@@ -5,7 +5,7 @@
     enable = true;
   };
   systemd.services.alloy = {
-    environment.GCLOUD_FM_COLLECTOR_ID = "iggy-testnet";
+    environment.GCLOUD_FM_COLLECTOR_ID = "iggy-testnet-mid";
     serviceConfig.EnvironmentFile = "/var/lib/secrets/alloy.env";
   };
   environment.etc."alloy/config.alloy".text = ''
