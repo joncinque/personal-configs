@@ -72,6 +72,7 @@ in
 
   systemd.services.val = {
     description = "Solana Validator";
+    path = [ pkgs.bash ];
 
     enable = true;
     after = [ "network.target" ];
@@ -96,11 +97,6 @@ in
     };
   };
 
-  users.users.root.openssh.authorizedKeys.keys =
-  [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMJDIKoCiMidRu/EBXGxvZPE3VLDxHMuaAbiwp8AQyQk jon@is-that-rye"
-  ];
-
   users = {
     mutableUsers = true;
     users.jon = {
@@ -111,7 +107,7 @@ in
       shell = "/run/current-system/sw/bin/fish";
       initialHashedPassword = "$6$bduI6eg7lcAi7lzN$kSc2GbzsXbfN7JCSfNteGddhX/ZE1J.CXQZdEkQ5uO8BoCyDOrCGfAidByQlc2cFgJ2o4yKjPnBxXKMNtqN/F1";
       openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMJDIKoCiMidRu/EBXGxvZPE3VLDxHMuaAbiwp8AQyQk jon@is-that-rye"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE550woyUvCwjk+p8GPc5pdgEGorqqcbMJsd8j/gYbcn jon@lisan-al-coding"
       ];
     };
     users.val = {
@@ -124,9 +120,23 @@ in
     groups.shared.gid = 1001;
   };
 
-  # Copy files to users
   systemd.tmpfiles.rules = [
-    "C /home/val/scripts 0755 val shared - ${configs}/val"
+    # Copy files to users
+    "C /home/val/scripts 0775 val shared - ${configs}/val"
+    # Useful link for main user
+    "L+ /home/jon/active-release  -  -  -  -  /home/val/active-release"
+  ] ++ lib.optionals extraDisks [
+    # Setup dir rules
+    "z /other 2775 val shared -"
+    "A+ /other - - - - d:g:shared:rwX,g:shared:rwX"
+    "z /data 2775 val shared -"
+    "A+ /data - - - - d:g:shared:rwX,g:shared:rwX"
+    "z /data2 2775 val shared -"
+    "A+ /data2 - - - - d:g:shared:rwX,g:shared:rwX"
+    "z /ledger 2775 val shared -"
+    "A+ /ledger - - - - d:g:shared:rwX,g:shared:rwX"
+    "z /accounts 2775 val shared -"
+    "A+ /accounts - - - - d:g:shared:rwX,g:shared:rwX"
   ];
 
   networking = {
@@ -166,7 +176,10 @@ in
 
   system.stateVersion = "26.11";
 # TODO AFTER
-# * Add GCLOUD_RW_API_KEY to /var/lib/secrets/alloy.env
-# * Build validator from nixpkgs, link to `/home/val/active-release`
-# * Copy and link keys
+# * Add GCLOUD_RW_API_KEY to /var/lib/secrets/alloy.env and restart
+# * Checkout this repo to do updates in the future
+# * Checkout nixpkgs, build validator, link to `/home/val/active-release`
+# * Link appropriate `jito-env.sh` and `service-env.sh` in `/home/val/scripts`
+# * Make `identity-unstaked.json`
+# * Copy `keys`, link `identity.json` and `identity-staked.json`
 }
