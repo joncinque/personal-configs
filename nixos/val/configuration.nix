@@ -25,26 +25,12 @@ in
     ../python.nix
     ../rust.nix
   ];
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = true;
-    efiInstallAsRemovable = true;
-    devices = lib.mkForce [ ]; # needed for --vm-test
-    mirroredBoots = [
-      { path = "/boot";  devices = [ "nodev" ]; }
-    ] ++ lib.optional extraDisks { path = "/boot2"; devices = [ "nodev" ]; };
-  };
+  boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  # Raid was causing issues
-  #boot.swraid = {
-    #enable = true;
-    #mdadmConf = "MAILADDR root";
-  #};
   boot.kernelParams = [
     # Check this actually works
-    "hugepagesz=1G"
-    "hugepages=1024"
+    "hugepagesz=2M"
+    "hugepages=64"
     "default_hugepagesz=2M"
     "transparent_hugepage=always" # or madvise / never
   ];

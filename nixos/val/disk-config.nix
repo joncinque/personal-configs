@@ -32,29 +32,19 @@
       };
     }
     // lib.optionalAttrs extraDisks {
-      boot2 = {
+      other = {
         device = "/dev/sdb";
         type = "disk";
         content = {
           type = "gpt";
           partitions = {
-            ESP = {
-              type = "EF00";
-              size = "512M";
+            other = {
+              size = "100%";
               priority = 1;
               content = {
                 type = "filesystem";
-                format = "vfat";
-                mountpoint = "/boot2";
-              };
-            };
-            root2 = {
-              size = "100%";
-              priority = 2;
-              content = {
-                type = "filesystem";
                 format = "xfs";
-                mountpoint = "/root2";
+                mountpoint = "/other";
               };
             };
           };
