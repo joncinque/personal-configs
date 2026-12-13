@@ -2,7 +2,7 @@
   modulesPath,
   lib,
   pkgs,
-  extraDisks ? false,
+  disks ? "",
   ...
 }:
 let
@@ -17,7 +17,7 @@ in
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
-    ./disk-config.nix
+    (if (disks == "mid") then ./disk-config-mid.nix else ./disk-config.nix)
     ./alloy.nix
     ../git.nix
     ../fish.nix
@@ -125,7 +125,7 @@ in
     "C /home/val/scripts 0775 val shared - ${configs}/val"
     # Useful link for main user
     "L+ /home/jon/active-release  -  -  -  -  /home/val/active-release"
-  ] ++ lib.optionals extraDisks [
+  ] ++ lib.optionals (disks == "all") [
     # Setup dir rules
     "z /other 2775 val shared -"
     "A+ /other - - - - d:g:shared:rwX,g:shared:rwX"
@@ -137,6 +137,12 @@ in
     "A+ /ledger - - - - d:g:shared:rwX,g:shared:rwX"
     "z /accounts 2775 val shared -"
     "A+ /accounts - - - - d:g:shared:rwX,g:shared:rwX"
+  ] ++ lib.optionals (disks == "mid") [
+    # Setup dir rules
+    "z /data2 2775 val shared -"
+    "A+ /data2 - - - - d:g:shared:rwX,g:shared:rwX"
+    "z /ledger 2775 val shared -"
+    "A+ /ledger - - - - d:g:shared:rwX,g:shared:rwX"
   ];
 
   networking = {
@@ -182,4 +188,5 @@ in
 # * Link appropriate `jito-env.sh` and `service-env.sh` in `/home/val/scripts`
 # * Make `identity-unstaked.json`
 # * Copy `keys`, link `identity.json` and `identity-staked.json`
+# * Update ssh key and password
 }

@@ -17,11 +17,25 @@
       nixosConfigurations.test = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
-          extraDisks = false;
+          disks = "";
         };
         modules = [
           disko.nixosModules.disko
           ./configuration.nix
+        ];
+      };
+
+      # Use this for mid target
+      # nixos-anywhere --flake .#mid --generate-hardware-config nixos-generate-config ./hardware-configuration.nix <hostname>
+      nixosConfigurations.mid = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {
+          disks = "mid";
+        };
+        modules = [
+          disko.nixosModules.disko
+          ./configuration.nix
+          ./hardware-configuration.nix
         ];
       };
 
@@ -30,7 +44,7 @@
       nixosConfigurations.generic = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
-          extraDisks = true;
+          disks = "all";
         };
         modules = [
           disko.nixosModules.disko

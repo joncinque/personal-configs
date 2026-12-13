@@ -1,4 +1,4 @@
-{ lib, extraDisks ? false, ... }:
+{ lib, disks ? "", ... }:
 {
   disko.devices = {
     disk = {
@@ -31,7 +31,7 @@
         };
       };
     }
-    // lib.optionalAttrs extraDisks {
+    // lib.optionalAttrs (disks == "all") {
       other = {
         device = "/dev/sdb";
         type = "disk";
